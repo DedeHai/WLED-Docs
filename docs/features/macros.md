@@ -23,11 +23,11 @@ Each macro has the format of a standard [HTTP API call](/interfaces/http-api) wi
 For example, the macro "A=255" sets the brightness to maximum. "R=255&G=160&B=0" sets the color to orange.
 You can specify up to 16 macros. (up to 250 in WLED 0.11 since the Macro functionality has been merged into the Presets feature)
 
-Examples of how to use API-calls and define macros can be found in [this issue](https://github.com/Aircoookie/WLED/issues/801#issuecomment-635600255) and [in this one](https://github.com/Aircoookie/WLED/issues/199#issuecomment-520143239).
+Examples of how to use API-calls and define macros can be found in [this issue](https://github.com/wled/WLED/issues/801#issuecomment-635600255) and [in this one](https://github.com/wled/WLED/issues/199#issuecomment-520143239).
 
 The simplest macro example is getting a button to do your bidding.  The default pin to which a button can be connected is GPIO 0 (D3 on NodeMCU, D1 Mini and others).  Even though WLED uses the internal pull up resistors on input pins, this pin is ideally externally pulled high to 3.3V with a 10k resistor. The configured macro executes when the pin is pulled low (grounded). The desired macro is entered on the Time/Macros configuration page and then assigned to a short, long or double press. Like this:
 
-![image](https://github.com/Aircoookie/WLED-Docs/assets/59397047/798ba6fe-0ab0-4288-9b5b-307c6f554f38)
+![image](https://github.com/wled/WLED-Docs/assets/59397047/798ba6fe-0ab0-4288-9b5b-307c6f554f38)
 
 
 The "T=2" macro toggles power to the LEDs (in this case long press).
@@ -41,7 +41,9 @@ For further buttons, the default action for short press is cycling effects, long
 
 ## Buttons
 
-Multiple buttons are implemented since 0.13 and allow a few different types of buttons to be connected to the ESP:
+Multiple buttons are implemented since 0.13. Starting in v16.0, up to **32 buttons** can be configured without any custom compilation — use the LED Settings page to add as many as you need.
+
+The following button types are supported:
 
 - momentary push-buttons that are normally open and short GPIO pin to ground (active low)
 - momentary push-buttons that are normally closed and release the connection from GPIO pin to GND (inverted, active high)
@@ -63,7 +65,8 @@ For assigning [Presets](/features/presets) to buttons use _Time & Macros_ settin
 
 Note: Button 0 has two, built-in functions. 1. Hold it down for >6 seconds and the Wi-Fi settings will be reset to default. 2. Hold it down for >12 seconds and flash memory is erased.
 
-### Analog button
+### Analog Button
+
 Starting in WLED 0.13, analog "buttons" (e.g. a potentiometer) are supported.
 With the Short and Long columns set to 0, set the Double column in Button Actions to one of these values to configure:
 
@@ -82,7 +85,7 @@ This potentiometer should be supplied 3.3V and GND, with it's output supplied to
     On ESP8266, you can only have a single analog button on pin A0, the pin set in the settings UI is ignored.  
     On ESP32, only ADC1 pins will work for analog input while WiFi is active (pins 32-39). ADC2 pins will not work.
 
-### Global brightness
+#### Global Brightness
 
 Users planning to use a potentiometer for global brightness should be aware that wled is configured to turn off when the potentiometer is adjusted to either extreme - both maximum and minimum adjustments. Users who desire to disable this functionality may do so on the hardware side by adding resistors between the potentiometer and the rails.
 

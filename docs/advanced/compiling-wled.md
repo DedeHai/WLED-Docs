@@ -15,8 +15,8 @@ If you don't want to change the code but only add some compile options and/or us
 
 1. Make sure Git client is installed on your system. If it isn't, you can get it [here](https://git-scm.com/downloads).
 2. Also make sure that you have [Node.js](https://nodejs.org/en/download) 20 or higher installed.
-3. Download the WLED source code by executing `git clone https://github.com/Aircoookie/WLED.git` in some folder.
-(You can also use GitHub Desktop or download the latest source code from [https://github.com/Aircoookie/WLED](https://github.com/Aircoookie/WLED) under the `Code` dropdown menu as a .zip file.)
+3. Download the WLED source code by executing `git clone https://github.com/wled/WLED.git` in some folder.
+(You can also use GitHub Desktop or download the latest source code from [https://github.com/wled/WLED](https://github.com/wled/WLED) under the `Code` dropdown menu as a .zip file.)
 Alternatively fork the WLED project first and download it from your fork.
 ![](https://i.ibb.co/2hnGhyb/Screen-Shot-2020-11-03-at-5-25-18-PM.png)
 4. Go into the WLED folder by executing `cd WLED`.
@@ -74,6 +74,20 @@ Once you've confirmed VSCode with Platformio is set up correctly, you can add/de
  6. Add a new line under the the line that starts with `build_flags =`
  7. Put your `-D` overrides on this new line, giving each `-D` it's own new line.
  8. Compile your freshly customized WLED image!
+
+### Adding usermods
+
+To include one or more usermods in your build, add a `custom_usermods` line to your environment in `platformio_override.ini`:
+
+```ini
+[env:esp32dev_temperature]
+extends = env:esp32dev
+custom_usermods =
+  audioreactive
+  Temperature
+```
+
+Each name corresponds to a folder under `usermods/`. No other file editing is required — usermods self-register when compiled in. For full details, including how to add external usermods from a git repository and how to write your own, see [Custom Features](/advanced/custom-features).
 
 ### Flashing the compiled binary
 

@@ -5,7 +5,7 @@ hide:
   # - toc
 ---
 
-## Welcome to the WLED wiki!
+## Welcome to the WLED Wiki!
 
 !!! info "Version Info"
     Unless noted otherwise, all information applies to the latest release.
@@ -23,7 +23,8 @@ hide:
 
 _If the connecting wire cannot be kept short, use a [level shifter/translator](/basics/compatible-hardware#levelshifters)._ Optionally, connect a normally open pushbutton to `GPIO0` (NodeMCU/Wemos pin `D3`, on ESP32 use `IO17`) and ground for [configurable actions](/features/macros).
 
-**Caution:** Board pin naming varies depending on the manufacturer. Please use the board pinout from the _specific_ board you purchased and use the GPIO pins to reference this guide. _Make sure to connect ESP and LED-strip grounds together!_
+!!! warning
+    Board pin naming varies depending on the manufacturer. Please use the board pinout from the _specific_ board you purchased and use the GPIO pins to reference this guide. _Make sure to connect ESP and LED-strip grounds together!_
 
 ![DigitalWiring](../assets/images/content/WLED_5VdigitalWiring.png)
 Check out the [Wiring Guides](/basics/wiring-guides) for more examples.
@@ -92,7 +93,7 @@ Method 1: Reflashing the new update like a new install (see above).
 Method 2: The software has an integrated _OTA software update_ capability.
 First you have to enable it by typing in the correct OTA passphrase (default: "wledota") in the settings menu.
 Remove the tick in the checkbox "OTA locked". Then save settings and reboot the ESP.
-Then you can select "Manual OTA update" in Security settings and upload a [release binary](https://github.com/Aircoookie/WLED/releases).
+Then you can select "Manual OTA update" in Security settings and upload a [release binary](https://github.com/wled/WLED/releases).
 After you are done, it is recommended to lock the OTA function again.
 To do so, tick the checkbox again (you can change the passphrase by typing in a new one now). Reboot.
 If you try to access the update page now, you should see the message "OTA lock active".
